@@ -1,0 +1,16 @@
+{
+  "name": "MediSwitch Healthcare Assistance",
+  "short_name": "MediSwitch",
+  "description": "Smart Medicine Comparison, Emergency First-Aid Library, Prescription Analyzer & Medicine Delivery Prototype",
+  "start_url": "/first-aid",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b5ed7",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

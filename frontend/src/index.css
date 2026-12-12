@@ -1,0 +1,78 @@
+/* MediSwitch Custom Styles (Plain CSS layered on Bootstrap 5) */
+:root {
+  --ms-primary: #0b5ed7;
+  --ms-primary-dark: #084298;
+  --ms-accent: #198754;
+  --ms-emergency: #dc3545;
+  --ms-surface: #ffffff;
+  --ms-bg: #f4f7fb;
+}
+
+body {
+  background-color: var(--ms-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1f2937;
+}
+
+.ms-navbar {
+  background: linear-gradient(90deg, #083b7a 0%, #0b5ed7 100%);
+  box-shadow: 0 2px 10px rgba(8, 59, 122, 0.16);
+}
+
+.ms-emergency-pill {
+  background-color: var(--ms-emergency);
+  color: #ffffff !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ms-emergency-pill:hover {
+  background-color: #bb2d3b;
+  transform: translateY(-1px);
+}
+
+.ms-hero {
+  background: linear-gradient(135deg, #0b5ed7 0%, #0d6efd 55%, #148287 100%);
+  color: #ffffff;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(11, 94, 215, 0.16);
+}
+
+.ms-module-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  background-color: var(--ms-surface);
+}
+
+.ms-module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.ms-badge-module {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ms-disclaimer-bar {
+  background-color: #fff8e6;
+  border-bottom: 1px solid #f5d68a;
+  color: #664d03;
+  font-size: 0.875rem;
+}
+
+.ms-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+}
