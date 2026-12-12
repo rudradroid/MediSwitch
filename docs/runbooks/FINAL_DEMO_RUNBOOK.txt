@@ -1,0 +1,89 @@
+================================================================================
+MEDISWITCH — FINAL MASTER VS CODE DEMO & PRESENTATION RUNBOOK
+================================================================================
+Project Title   : MediSwitch — A Smart Medicine Comparison, Prescription Analysis,
+                  Medicine Delivery and Emergency First-Aid Assistance Platform
+Institution     : University of Lucknow — Faculty of Engineering & Technology
+Degree / Batch  : Bachelor of Computer Applications (BCA), Academic Session 2026–2027
+Source of Truth : docs/Projec.docx
+Tech Stack      : React.js + Bootstrap (HTML, CSS, JavaScript), Python + Django +
+                  Django REST Framework, MySQL 8.4 (15 Tables), OpenCV + Tesseract OCR
+
+================================================================================
+1. QUICK START IN VS CODE (EXACT 3-TERMINAL LAUNCH COMMANDS)
+================================================================================
+Open folder `MediSwitch` in VS Code and open 3 PowerShell terminals:
+
+--- TERMINAL 1: Portable Local MySQL 8.x Server (Port 3306, no Admin/UAC needed) ---
+powershell -ExecutionPolicy Bypass -File .\backend\database\start_mysql.ps1
+
+--- TERMINAL 2: Django REST Framework Backend (http://127.0.0.1:8000) ---
+.\backend\venv\Scripts\python.exe .\backend\manage.py runserver 127.0.0.1:8000
+
+--- TERMINAL 3: React + Bootstrap Frontend (http://127.0.0.1:5173) ---
+npm.cmd --prefix .\frontend run dev
+
+--- OPEN IN BROWSER ---
+http://127.0.0.1:5173
+
+================================================================================
+2. PRE-DEMO ONE-COMMAND HEALTH & TEST CHECK (OPTIONAL, ~20 SECONDS)
+================================================================================
+.\backend\venv\Scripts\python.exe .\backend\tests\run_all_tests.py
+
+(Reset database to fresh seeded state before your demo if you made test changes):
+.\backend\venv\Scripts\python.exe .\backend\database\seed_data.py --reset
+
+================================================================================
+3. SEEDED DEMO ACCOUNTS (1-CLICK FILL AVAILABLE ON /login)
+================================================================================
+Role      | Email                                 | Mobile     | Password
+----------|---------------------------------------|------------|-----------
+Admin     | admin@mediswitch.local                | 9839000001 | Admin@123
+Pharmacy 1| hazratganj.pharmacy@mediswitch.local  | 9839000002 | Pharma@123
+Pharmacy 2| gomtinagar.pharmacy@mediswitch.local  | 9839000003 | Pharma@123
+Patient   | rudra@mediswitch.local                | 9839000004 | User@123
+
+================================================================================
+4. STEP-BY-STEP 10-MINUTE LIVE VIVA DEMONSTRATION SCRIPT
+================================================================================
+[STEP 1 — Home Dashboard & Architecture Overview (1 min)]
+- Open http://127.0.0.1:5173
+- Point out persistent Safety Disclaimer banner, Emergency 112 button, and
+  Live System Status showing Connected Django REST API & 15 MySQL Tables.
+
+[STEP 2 — Module A: Generic Medicine Substitute Finder (2 mins)]
+- Navigate to /medicines -> click "Dolo 650" -> show Jan Aushadhi (~51% lower) & Calpol 650
+  as Potential Matches and Excluded Near-Matches explaining why 500mg, SR & Suspension failed.
+- Click "Augmentin 625 Duo" -> show strict 2-ingredient combo matching rejecting Moxikind-CV 375.
+- Click "Electral ORS" -> show per-unit cost omitted when pack unit count is unavailable.
+
+[STEP 3 — Module B: Emergency First-Aid Library (2 mins)]
+- Navigate to /first-aid -> show all 8 categories + SVG illustrations + English/हिंदी toggle.
+- Test "Read Aloud (Voice)" (Web Speech API) and "Save All 16 Guides Offline (PWA)".
+
+[STEP 4 — Module C: Prescription Analyzer with OpenCV + Tesseract OCR (2.5 mins)]
+- Login as Patient (rudra@mediswitch.local / User@123) -> Open /prescriptions.
+- Upload `backend/sample_prescriptions/sample_rx_fever_infection.png`:
+  Show Original vs OpenCV Preprocessed preview, edit & confirm structured report.
+- Upload `sample_rx_blurry_uncertain.png` -> show amber Uncertain / Manual Review badges.
+- Upload `sample_rx_digital.pdf` -> show PDF-to-OpenCV + Tesseract OCR extraction.
+
+[STEP 5 — Module D: Medicine Delivery System & Pharmacy Verification (2 mins)]
+- Open /delivery -> pick Lucknow locality -> add Augmentin 625 Duo (Rx) -> attach prescription ->
+  place COD order (`verification_pending`).
+- Login as Pharmacy Owner (hazratganj.pharmacy@mediswitch.local / Pharma@123) ->
+  /pharmacy-dashboard -> Inspect Prescription -> Verify & Accept (deducts stock) ->
+  Pack -> Dispatch -> Deliver.
+
+[STEP 6 — Admin Panel, RBAC & Audit Logs (0.5 min)]
+- Login as Admin (admin@mediswitch.local / Admin@123) -> /admin -> Approve pending
+  Jankipuram Lifeline Chemist and inspect Users & Audit_Logs.
+
+================================================================================
+5. CLEAN SHUTDOWN
+================================================================================
+- Stop React & Django terminals: Ctrl + C
+- Stop MySQL cleanly:
+  powershell -ExecutionPolicy Bypass -File .\backend\database\stop_mysql.ps1
+================================================================================
