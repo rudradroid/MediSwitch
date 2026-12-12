@@ -1,0 +1,16 @@
+# Template only — start_mysql.ps1 automatically generates mysql.local.ini
+# using your own machine's MySQL path and %LOCALAPPDATA%\mediswitch-mysql-data.
+[mysqld]
+basedir=C:/Program Files/MySQL/MySQL Server 8.4
+datadir=C:/Users/<YOUR_WINDOWS_USER>/AppData/Local/mediswitch-mysql-data
+port=3306
+bind-address=127.0.0.1
+character-set-server=utf8mb4
+collation-server=utf8mb4_unicode_ci
+default_time_zone=+05:30
+max_allowed_packet=64M
+console
+
+[client]
+port=3306
+default-character-set=utf8mb4
