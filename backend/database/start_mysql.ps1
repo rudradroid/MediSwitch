@@ -3,13 +3,13 @@
 $ErrorActionPreference = "Stop"
 
 function Find-MySqlBinDir {
-    $candidates = @(
+    $candidates = @(@(
         (Get-ChildItem -Path "C:\Program Files\MySQL\MySQL Server *\bin" -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -ExpandProperty FullName),
         "C:\xampp\mysql\bin"
-    ) | Where-Object { $_ -and (Test-Path (Join-Path $_ "mysqld.exe")) }
+    ) | Where-Object { $_ -and (Test-Path (Join-Path $_ "mysqld.exe")) })
 
-    if ($candidates -and $candidates.Count -gt 0) {
-        return $candidates[0]
+    if ($candidates.Count -gt 0) {
+        return [string]$candidates[0]
     }
     $cmd = Get-Command mysqld -ErrorAction SilentlyContinue
     if ($cmd) {
